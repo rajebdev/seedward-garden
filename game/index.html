@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Seedward — Seasonal Lane-Defense Gardening</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div id="game-shell">
+      <header id="top-bar">
+        <div class="brand-block">
+          <div class="brand-title">SEEDWARD</div>
+          <div class="resource-row">
+            <span class="res-pill gold" title="Gold coins"><span class="coin-dot">G</span><strong id="stat-gold">90g</strong></span>
+            <span class="res-pill dew" title="Sun-Dew collected"><span class="dew-dot">☀</span><strong id="stat-dew">40</strong></span>
+            <span class="res-pill water" title="Watering Can fill"><span class="water-dot">💧</span><strong id="stat-water">10/10</strong></span>
+            <button id="btn-mute" class="icon-btn" type="button" title="Toggle audio [M]">SFX</button>
+          </div>
+        </div>
+
+        <section id="seed-tray" aria-label="Seed Packet Inventory"></section>
+
+        <div class="action-cluster">
+          <nav id="tool-belt" aria-label="Garden Tools">
+            <button class="tool-btn" type="button" data-tool="seed" title="Plant selected seed [1]">
+              <span class="tool-key">1</span><span>🌱 Seed</span>
+            </button>
+            <button class="tool-btn active" type="button" data-tool="water" title="Watering Can [2] · Refill at Barrel [R]">
+              <span class="tool-key">2</span><span>💧 Water</span>
+            </button>
+            <button class="tool-btn" type="button" data-tool="harvest" title="Harvest Basket [3]">
+              <span class="tool-key">3</span><span>🧺 Pick</span>
+            </button>
+            <button class="tool-btn" type="button" data-tool="compost" title="Rich Compost [4]">
+              <span class="tool-key">4</span><span>🍂 Soil</span>
+            </button>
+            <button class="tool-btn" type="button" data-tool="shovel" title="Clear plant [5]">
+              <span class="tool-key">5</span><span>⛏ Clear</span>
+            </button>
+          </nav>
+          <button id="btn-end-day" class="end-day-btn" type="button" title="Start Golden Dusk Watch [Space]">
+            End Day 🌅
+          </button>
+        </div>
+      </header>
+
+      <main id="workspace">
+        <section id="board-stage">
+          <canvas id="garden-canvas" width="960" height="632" aria-label="Seedward 5 by 8 garden beds"></canvas>
+          <div id="status-bar" role="status">Water dry beds with [2], plant seeds with [1], and ring Dusk Watch when ready!</div>
+
+          <div id="dawn-modal" class="dawn-overlay hidden" role="dialog" aria-modal="true">
+            <div class="dawn-card">
+              <div class="dawn-kicker">MORNING GARDEN LOG</div>
+              <div id="dawn-body"></div>
+              <button id="btn-dawn-continue" class="dawn-btn" type="button">Tend the Garden ☀</button>
+            </div>
+          </div>
+        </section>
+
+        <aside id="side-panel">
+          <section class="panel-card calendar-card">
+            <div id="season-banner" class="season-banner">
+              <div id="season-title" class="season-title">SPRING · Day 1 / 12</div>
+              <div id="season-sub" class="season-sub">Opening Thaw · Year 1</div>
+            </div>
+            <div id="calendar-grid" class="calendar-grid" aria-label="Season Calendar"></div>
+            <div class="calendar-legend">
+              <span>☀ Sun</span>
+              <span>🌧 Rain</span>
+              <span>🪲 Raid</span>
+              <span>⚖ Market</span>
+            </div>
+          </section>
+
+          <section class="panel-card inventory-card">
+            <div class="panel-header">
+              <h2>Harvest Crate &amp; Market</h2>
+              <button id="btn-sell-all" class="sell-all-btn" type="button">Sell Crate</button>
+            </div>
+            <div id="harvest-list" class="harvest-list"></div>
+            <div class="compost-row">
+              <span id="compost-count">Compost ×3</span>
+              <button id="btn-buy-compost" class="compost-buy-btn" type="button">Buy (14g)</button>
+            </div>
+          </section>
+
+          <section id="bed-inspector" class="panel-card inspector-card"></section>
+        </aside>
+      </main>
+    </div>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
